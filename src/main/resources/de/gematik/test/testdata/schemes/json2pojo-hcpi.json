@@ -1,0 +1,6 @@
+{
+  "title": "Hcpi",
+  "description": "A health care provider institution",
+  "type": "object",
+  "$ref": "gematik-test-hcpis.json#/definitions/Hcpi"
+}

@@ -1,0 +1,213 @@
+#
+# Copyright 2025 gematik GmbH
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# *******
+#
+# For additional notes and disclaimer from gematik and in case of changes by gematik find details in the "Readme" file.
+#
+
+#
+#  Patients ("Versicherte")
+# initial content: only patients, who are actively used in test or definitely planned to be used
+# this is a sample as reference. There shall be one file patient.yaml to hold the different patient entries to be used in tests
+patients:
+  # The key value is not bound to the content of a patient's attribute.
+  # The value should be easily usable within gherkin test steps.
+  # To be used like an identity alias in test steps to link to the expected testdata set of a patient
+  # !!! Names need to be unique !!!
+  BlankenbergLangermann:
+    alias:
+      - egk001
+    personData:
+      name:
+        given: Isabelle Leonie-Marie Gräfin zu
+        family: Blankenberg-Langermann
+      birthDate: 1990-09-04
+      deliveryAddress:
+        streetName: Dorfstraße
+        houseNumber: "10"
+        city: Lederhose
+        postalCode: "07589"
+        country: D
+      address:
+        streetName: Castroper Straße
+        houseNumber: "6"
+        city: Datteln
+        postalCode: "45711"
+        country: D
+      kvnr: "X110660952"
+      insurance: insuranceGematik
+    ownerTestsuite: VSDM
+    cards:
+      - iccsn: "80276883110000164023"
+        type: egk
+        expiryDate: "2030-01-22"
+        file: "/de/gematik/test/testdata/patient/cardImages/EGK_80276883110000164023_gema5.xml"
+    services:
+      idp:
+        sectIdp: gsi
+      vsdm:
+        cardUpdate: NoUpdate
+  Oz:
+    alias:
+      - egk002
+    personData:
+      name:
+        given: Fabian von
+        family: Øz
+      birthDate: 1976-05-07
+      deliveryAddress:
+        streetName: Allee der Kosmonauten
+        houseNumber: "29,Wohnung 123"
+        city: Berlin
+        postalCode: "12601"
+        country: D
+      address:
+        streetName: Kieshecker Weg
+        houseNumber: "100"
+        city: Düsseldorf
+        postalCode: "40468"
+        country: D
+      kvnr: "X110640137"
+      insurance: insuranceGematik
+    ownerTestsuite: VSDM
+    cards:
+      - iccsn: "80276883110000164024"
+        type: egk
+        expiryDate: "2030-01-22"
+    services:
+      idp:
+        sectIdp: gsi
+      vsdm:
+        cardUpdate: NoUpdate
+  BrunoSzczyrbel:
+    alias:
+      - egk003
+    personData:
+      gender: m
+      name:
+        given: Bruno Wolfgang
+        family: Szczyrbel
+      birthDate: 1967-03-20
+      address:
+        streetName: Ruhsal
+        houseNumber: "2"
+        city: Schönwalde am Bungsberg
+        postalCode: "23744"
+        country: D
+      kvnr: "X110685854"
+      insurance: insuranceGematik
+    ownerTestsuite: VSDM
+    cards:
+      - iccsn: "80276883110000168579"
+        type: egk
+        expiryDate: "2030-03-20"
+    services:
+      idp:
+        sectIdp: gsi
+      vsdm:
+        cardUpdate: NoUpdate
+  NoraKätner:
+    alias:
+      - egk004
+    personData:
+      gender: w
+      name:
+        given: Nora Gräfin
+        family: Kätner
+      birthDate: 1972-06-30
+      address:
+        streetName: Kirchspielsweg
+        houseNumber: "6"
+        city: Heide
+        postalCode: "25746"
+        country: D
+      kvnr: "X110606439"
+      insurance: insuranceGematik
+    ownerTestsuite: VSDM
+    cards:
+      - iccsn: "80276883110000168578"
+        type: egk
+        expiryDate: "2030-03-20"
+    services:
+      idp:
+        sectIdp: gsi
+      vsdm:
+        cardUpdate: NoUpdate
+
+
+  Wittgenstein:
+    alias:
+      - eRgId002
+      - Tiger001
+    personData:
+      name:
+        # Data could also be taken from AUT certificate but is quite static and human-readable in this place
+        given: Franz-Josef
+        family: Wittgenstein
+      birthDate: 1935-06-22
+      address:
+        streetName: Blumenweg
+        houseNumber: "14"
+        city: Esens
+        postalCode: "26427"
+        country: D
+      kvnr: "X123456789"
+      # insurance: holds the readable name of the insurance (_key value of insurance data)
+      # to be used as reference to the config data for insurances
+      # ->  needs a fixed list of allowed values:
+      # insuranceGematik, KKH, TK, Barmer, ...
+      # hint: as gematik takes over several roles in tests, the specific role is additionally added in the name
+      insurance: insuranceGematik
+    # Testsuite or the product team, that owns this patient
+    # ePA: Apollo, ePA+eRP: Emilia, Medical, EUV, KIM, Neo, VSDM, IDM, SmartCard, CI, Edge, Demis
+    ownerTestsuite: Apollo
+    cards:
+      # over time, a patient can have multiple cards (but with the same KVNR),
+      # whereby typically only one card is not expired or invalid
+      # ICCSN and its expiry date:
+      - iccsn: "80276883110000113311"
+        type: egk
+        # expiry date taken from AUT-certificate
+        expiryDate: "2025-01-01"
+        # type
+        # p12s
+    #      - iccsn: "80276883119876543210"
+    #        type: egk
+    #        expiryDate: "2020-01-01"
+    services:
+      idp:
+        # sectIdp: holds the name of the sectoral IDP Provider serving the authentication of that patient
+        # → needs a fixed list of allowed values:
+        # Rise, IBM, Bitmarck, TSY
+        sectIdp: Rise
+      vsdm:
+        # Type of card in relation to VSDM (relevant for VSDM and VSDM++ test activities)
+        # most likely not relevant for upcoming VSDM v2
+        # → needs a fixed list of allowed update type values:
+        # NoUpdate, CMS, VSD, CMS_VSD
+        cardUpdate: NoUpdate
+
+  Schraßer:
+    personData:
+      name:
+        given: Fridolin Fedilio Diether Johann Wolfgang
+        family: Schraßer
+      kvnr: "X110406067"
+      insurance: insuranceGematik
+    ownerTestsuite: eRp-e2e
+    cards:
+      - iccsn: "80276883110000113311"
+        type: egk

@@ -1,0 +1,96 @@
+@Library('gematik-jenkins-shared-library') _
+
+// obsolete
+// def REPO_URL = createGitUrl('git/Verwaltung/Entwicklungsumgebung/pipeline-tests/Demo-Maven-APP')
+
+def BRANCH = 'main'
+def JIRA_PROJECT_ID = 'TES'
+def GITLAB_PROJECT_ID = '1660'
+def POM_PATH = "pom.xml"
+
+pipeline {
+
+    options {
+        disableConcurrentBuilds()
+        buildDiscarder logRotator(artifactDaysToKeepStr: '', artifactNumToKeepStr: '', daysToKeepStr: '', numToKeepStr: '5')
+    }
+//    triggers {
+//        cron(env.BRANCH_NAME == 'Development_1.x' ? '*/5 * * * *' : '')
+//    }
+    agent { label 'k8-backend-small' }
+
+    tools {
+        maven 'Default'
+    }
+    stages {
+
+        stage('Initialize') {
+            steps {
+                useJdk('OPENJDK17')
+            }
+        }
+
+        stage('gitCreateBranch') {
+            when { branch BRANCH}
+            steps {
+                gitCreateBranch()
+            }
+        }
+
+        stage('set Version') {
+            steps {
+                mavenSetVersionFromJiraProject(JIRA_PROJECT_ID)
+            }
+        }
+
+        stage('Build') {
+            steps {
+                mavenBuild()
+            }
+        }
+
+        stage('Test') {
+            steps {
+                mavenTest()
+            }
+        }
+
+        stage('Owasp') {
+            steps {
+                mavenOwaspScan()
+            }
+        }
+
+        stage('Sonar') {
+            steps {
+                mavenCheckWithSonarQube(POM_PATH, "", false)
+            }
+        }
+
+        stage('deploy') {
+            when { branch BRANCH}
+            steps {
+                mavenDeploy()
+            }
+        }
+
+        stage('Tag and Push CI-build') {
+            when { branch BRANCH}
+            steps {
+                gitCreateAndPushTag(JIRA_PROJECT_ID)
+            }
+        }
+
+        stage('GitLab-Update-Snapshot') {
+            when { branch BRANCH}
+            steps {
+                gitLabUpdateMavenSnapshot(JIRA_PROJECT_ID, GITLAB_PROJECT_ID)
+            }
+        }
+    }
+    post {
+        always {
+            showJUnitAsXUnitResult()
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Hcp",
+  "description": "A health care provider",
+  "type": "object",
+  "$ref": "gematik-test-hcps.json#/definitions/Hcp"
+}

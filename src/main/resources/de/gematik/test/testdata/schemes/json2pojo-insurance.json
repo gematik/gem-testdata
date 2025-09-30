@@ -1,0 +1,6 @@
+{
+  "title": "Insurance",
+  "description": "A health care insurance",
+  "type": "object",
+  "$ref": "gematik-test-insurances.json#/definitions/Insurance"
+}

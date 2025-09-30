@@ -1,0 +1,6 @@
+{
+  "title": "Patient",
+  "description": "A patient",
+  "type": "object",
+  "$ref": "gematik-test-patients.json#/definitions/Patient"
+}

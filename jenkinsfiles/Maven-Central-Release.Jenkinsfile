@@ -11,6 +11,7 @@ pipeline {
         skipDefaultCheckout()
         buildDiscarder logRotator(artifactDaysToKeepStr: '', artifactNumToKeepStr: '', daysToKeepStr: '', numToKeepStr: '5')
     }
+
     agent { label 'k8-publish' }
 
     tools {
@@ -31,14 +32,21 @@ pipeline {
             }
         }
 
-//        stage('Build') {
-//            steps {
-//                mavenBuild(POM_PATH)
-//                archiveArtifacts allowEmptyArchive: true, artifacts: '**/target/*.jar,**/target/*.war', fingerprint: true
-//            }
-//        }
+        stage('Build') {
+            steps {
+                mavenBuild()
+                archiveArtifacts allowEmptyArchive: true, artifacts: '**/target/*.jar,**/target/*.war', fingerprint: true
+            }
+        }
 
-        stage('Publish to MavenCentral') {
+        // change the stage if you need other testing before you publish
+        stage('Unit Test') {
+            steps {
+                mavenVerify()
+            }
+        }
+
+       stage('Publish to MavenCentral') {
             steps {
                 mavenDeploy(POM_PATH, "-Pexternal")
             }

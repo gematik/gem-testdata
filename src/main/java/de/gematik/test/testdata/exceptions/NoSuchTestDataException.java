@@ -19,6 +19,9 @@
  */
 package de.gematik.test.testdata.exceptions;
 
+import java.util.function.Supplier;
+import javax.annotation.Nonnull;
+
 public class NoSuchTestDataException extends RuntimeException {
   public NoSuchTestDataException(String message) {
     super(message);
@@ -26,5 +29,16 @@ public class NoSuchTestDataException extends RuntimeException {
 
   public NoSuchTestDataException(String message, Exception e) {
     super(message, e);
+  }
+
+  @Nonnull
+  public static Supplier<NoSuchTestDataException> forPath(@Nonnull final String path) {
+    return () -> new NoSuchTestDataException("No test data found for path '%s'.".formatted(path));
+  }
+
+  @Nonnull
+  public static NoSuchTestDataException forPath(
+      @Nonnull final String path, @Nonnull final Exception e) {
+    return new NoSuchTestDataException("No test data found for path '%s'.".formatted(path), e);
   }
 }

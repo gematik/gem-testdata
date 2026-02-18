@@ -22,9 +22,11 @@ package de.gematik.test.testdata;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import de.gematik.rbellogger.data.RbelElement;
 import de.gematik.test.testdata.exceptions.NoSuchTestDataException;
 import de.gematik.test.tiger.common.config.TigerGlobalConfiguration;
 import de.gematik.test.tiger.common.exceptions.TigerJexlException;
+import java.util.Collection;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -184,5 +186,11 @@ class TestDataQueryTest {
                     "!{pojo:kvnr('NOPENOKVNR').personData.name.family}"))
         .isInstanceOf(TigerJexlException.class)
         .hasRootCauseInstanceOf(NoSuchTestDataException.class);
+  }
+
+  @Test
+  void thatMultipleElementsCanBeReturned() {
+    final Collection<RbelElement> elements = TestDataQuery.findElementsByPath("$..kvnr");
+    assertThat(elements).hasSizeGreaterThan(1);
   }
 }

@@ -23,10 +23,15 @@ import de.gematik.rbellogger.data.RbelElement;
 import de.gematik.rbellogger.data.core.RbelValueFacet;
 import de.gematik.test.testdata.exceptions.NoSuchTestDataException;
 import de.gematik.test.tiger.common.config.TigerGlobalConfiguration;
+import java.util.Collection;
 
 public class TestDataQuery {
   private TestDataQuery() {}
 
+  /**
+   * @return exactly one element for the given Rbel path.
+   * @see #findElementsByPath(String)
+   */
   public static RbelElement findElementByPath(String rbelPath) {
     return findChildOf(TestDataManager.getTestDataRoot(), rbelPath);
   }
@@ -53,5 +58,14 @@ public class TestDataQuery {
             () ->
                 new NoSuchTestDataException(
                     "Could not find element for path: " + resolvedRbelPath));
+  }
+
+  /**
+   * @return a list of {@link RbelElement} resolving the given Rbel path.
+   * @see #findElementByPath(String)
+   */
+  public static Collection<RbelElement> findElementsByPath(final String rbelPath) {
+    final String resolvedPath = TigerGlobalConfiguration.resolvePlaceholders(rbelPath);
+    return TestDataManager.getTestDataRoot().findRbelPathMembers(resolvedPath);
   }
 }

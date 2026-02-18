@@ -19,10 +19,20 @@
 #
 
 patients:
+    nodata:
     Wittgenstein:
       personData:
         name:
           given: Franz-Josef-Und-Maria
+      additionalData:
+        string: "single"
+        integer: 1234
+        empty: []
+        mix: [1, hello]
+        integers:
+          - 1
+          - 2
+        strings: [hello, world]
       cards:
         - iccsn: "80276883110000164023"
           type: egk

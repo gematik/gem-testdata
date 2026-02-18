@@ -23,7 +23,7 @@
 
     <groupId>de.gematik.test</groupId>
     <artifactId>gem-testdata</artifactId>
-    <version>1.0.9</version>
+    <version>1.0.10</version>
     <packaging>jar</packaging>
     <name>gematik-testdata</name>
     <description>Standardized test data as used within gematik</description>
@@ -81,7 +81,7 @@
         <spotless-maven-plugin.version>2.43.0</spotless-maven-plugin.version>
         <spotless.google-java-format.version>1.19.2</spotless.google-java-format.version>
         <central-publishing-maven-plugin.version>0.7.0</central-publishing-maven-plugin.version>
-        <tiger.version>4.0.6</tiger.version>
+        <tiger.version>4.1.17</tiger.version>
     </properties>
 
     <dependencies>
@@ -121,6 +121,12 @@
             <groupId>uk.org.webcompere</groupId>
             <artifactId>system-stubs-jupiter</artifactId>
             <version>2.1.6</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>2.0.9</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

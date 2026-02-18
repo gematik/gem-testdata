@@ -34,7 +34,7 @@ patients:
       name:
         given: Isabelle Leonie-Marie Gräfin zu
         family: Blankenberg-Langermann
-      birthDate: 1990-09-04
+      birthDate: "1990-09-04"
       deliveryAddress:
         streetName: Dorfstraße
         houseNumber: "10"
@@ -67,7 +67,7 @@ patients:
       name:
         given: Fabian von
         family: Øz
-      birthDate: 1976-05-07
+      birthDate: "1976-05-07"
       deliveryAddress:
         streetName: Allee der Kosmonauten
         houseNumber: "29,Wohnung 123"
@@ -100,7 +100,7 @@ patients:
       name:
         given: Bruno Wolfgang
         family: Szczyrbel
-      birthDate: 1967-03-20
+      birthDate: "1967-03-20"
       address:
         streetName: Ruhsal
         houseNumber: "2"
@@ -127,7 +127,7 @@ patients:
       name:
         given: Nora Gräfin
         family: Kätner
-      birthDate: 1972-06-30
+      birthDate: "1972-06-30"
       address:
         streetName: Kirchspielsweg
         houseNumber: "6"
@@ -157,7 +157,7 @@ patients:
         # Data could also be taken from AUT certificate but is quite static and human-readable in this place
         given: Franz-Josef
         family: Wittgenstein
-      birthDate: 1935-06-22
+      birthDate: "1935-06-22"
       address:
         streetName: Blumenweg
         houseNumber: "14"

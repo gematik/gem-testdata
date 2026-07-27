@@ -19,10 +19,6 @@
  */
 package de.gematik.test.testdata;
 
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.type.CollectionType;
-import com.fasterxml.jackson.databind.type.MapType;
 import de.gematik.rbellogger.data.RbelElement;
 import de.gematik.rbellogger.util.RbelPathAble;
 import de.gematik.test.testdata.exceptions.NoSuchTestDataException;
@@ -40,6 +36,10 @@ import javax.annotation.CheckForNull;
 import javax.annotation.Nonnull;
 import lombok.extern.slf4j.Slf4j;
 import org.assertj.core.util.VisibleForTesting;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.type.CollectionType;
+import tools.jackson.databind.type.MapType;
 
 @Slf4j
 public class TestDataManager {

@@ -23,7 +23,7 @@
 
     <groupId>de.gematik.test</groupId>
     <artifactId>gem-testdata</artifactId>
-    <version>1.0.10</version>
+    <version>1.1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>gematik-testdata</name>
     <description>Standardized test data as used within gematik</description>
@@ -72,8 +72,6 @@
 
         <jacoco-maven-plugin.version>0.8.12</jacoco-maven-plugin.version>
         <jsonschema2pojo.version>1.2.2</jsonschema2pojo.version>
-        <junit-jupiter.version>5.10.3</junit-jupiter.version>
-        <lombok.version>1.18.34</lombok.version>
         <maven-javdoc-plugin.version>3.10.0</maven-javdoc-plugin.version>
         <maven-source-plugin.version>3.3.1</maven-source-plugin.version>
         <maven-surefire.version>3.5.0</maven-surefire.version>
@@ -81,24 +79,33 @@
         <spotless-maven-plugin.version>2.43.0</spotless-maven-plugin.version>
         <spotless.google-java-format.version>1.19.2</spotless.google-java-format.version>
         <central-publishing-maven-plugin.version>0.7.0</central-publishing-maven-plugin.version>
-        <tiger.version>4.1.17</tiger.version>
+        <version.tiger>4.4.0</version.tiger>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>de.gematik.test</groupId>
+                <artifactId>tiger-bom</artifactId>
+                <version>${version.tiger}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <dependency>
             <groupId>de.gematik.test</groupId>
             <artifactId>tiger-rbel</artifactId>
-            <version>${tiger.version}</version>
         </dependency>
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-java</artifactId>
-            <version>7.20.1</version>
         </dependency>
         <dependency>
             <groupId>org.yaml</groupId>
             <artifactId>snakeyaml</artifactId>
-            <version>2.3</version>
         </dependency>
         <dependency>
             <groupId>com.github.java-json-tools</groupId>
@@ -108,19 +115,16 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>${lombok.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>${junit-jupiter.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>uk.org.webcompere</groupId>
             <artifactId>system-stubs-jupiter</artifactId>
-            <version>2.1.6</version>
             <scope>test</scope>
         </dependency>
         <dependency>
